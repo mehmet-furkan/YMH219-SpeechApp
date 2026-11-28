@@ -251,6 +251,31 @@ public partial class AnaForm : Form
         }
     }
 
+    // ---------- Klavye kısayolları ----------
+
+    /// <summary>
+    /// F5 oku, F6 duraklat/devam, Esc okumayı durdur, F8 dinlemeyi aç/kapat.
+    /// KeyDown yerine ProcessCmdKey kullanılır: Esc gibi "diyalog tuşları" KeyDown'a ulaşmadan işlenir,
+    /// ProcessCmdKey ise odak hangi kontrolde olursa olsun önce forma gelir.
+    /// </summary>
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+    {
+        Button? hedef = keyData switch
+        {
+            Keys.F5 => btnOku,
+            Keys.F6 => btnDuraklat,
+            Keys.Escape => btnDurdur,
+            Keys.F8 => btnDinle,
+            _ => null
+        };
+
+        if (hedef is null)
+            return base.ProcessCmdKey(ref msg, keyData);
+
+        if (hedef.Enabled) hedef.PerformClick();
+        return true;
+    }
+
     // ---------- Yardımcılar ----------
 
     /// <summary>

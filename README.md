@@ -54,6 +54,8 @@ dotnet run
 - Tanınan metni **okuma alanına aktarma** (söyleneni geri okutma)
 - Sonuçları **.txt olarak kaydetme**
 
+**Klavye kısayolları:** `F5` oku, `F6` duraklat / devam et, `Esc` okumayı durdur, `F8` dinlemeyi aç / kapat.
+
 **Durum göstergesi:** durum çubuğunda iki ayrı gösterge vardır. Okuma için boşta / okunuyor / duraklatıldı, mikrofon için kapalı / dinleniyor / hata. Hangi işlemin aktif olduğu her an görünür.
 
 ## Proje Yapısı
