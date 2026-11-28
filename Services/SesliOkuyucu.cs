@@ -11,6 +11,7 @@ namespace SpeechApp.Services;
 public sealed class SesliOkuyucu : IDisposable
 {
     private readonly SpeechSynthesizer _sentezleyici = new();
+    private Prompt? _aktifOkuma; // iptal edilen eski okumanın "bitti" olayını ayırt etmek için
 
     /// <summary>Durum değiştiğinde (Boşta / Okuyor / Duraklatıldı) tetiklenir.</summary>
     public event EventHandler<OkumaDurumu>? DurumDegisti;
@@ -24,7 +25,12 @@ public sealed class SesliOkuyucu : IDisposable
     {
         _sentezleyici.SetOutputToDefaultAudioDevice();
         _sentezleyici.SpeakProgress += (_, e) => KelimeOkunuyor?.Invoke(this, (e.CharacterPosition, e.CharacterCount));
-        _sentezleyici.SpeakCompleted += (_, _) => DurumuAyarla(OkumaDurumu.Bosta);
+        _sentezleyici.SpeakCompleted += (_, e) =>
+        {
+            if (e.Prompt != _aktifOkuma) return; // iptal edilmiş eski bir okumanın bildirimi
+            _aktifOkuma = null;
+            DurumuAyarla(OkumaDurumu.Bosta);
+        };
     }
 
     /// <summary>Bilgisayarda kurulu ve etkin olan seslerin adları (ör. "Microsoft Zira Desktop").</summary>
@@ -65,7 +71,7 @@ public sealed class SesliOkuyucu : IDisposable
 
         Durdur();
         DurumuAyarla(OkumaDurumu.Okuyor);
-        _sentezleyici.SpeakAsync(metin);
+        _aktifOkuma = _sentezleyici.SpeakAsync(metin);
     }
 
     public void Duraklat()
@@ -92,6 +98,7 @@ public sealed class SesliOkuyucu : IDisposable
         if (Durum == OkumaDurumu.Duraklatildi)
             _sentezleyici.Resume();
 
+        _aktifOkuma = null;
         _sentezleyici.SpeakAsyncCancelAll();
         DurumuAyarla(OkumaDurumu.Bosta);
     }
