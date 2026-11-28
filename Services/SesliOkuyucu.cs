@@ -31,14 +31,14 @@ public sealed class SesliOkuyucu : IDisposable
     public IReadOnlyList<string> Sesler() =>
         _sentezleyici.GetInstalledVoices()
             .Where(s => s.Enabled)
-            .Select(s => s.VoiceInfo.Name)
+            .Select(s => s.VoiceInfo.Name ?? "")
             .ToList();
 
     /// <summary>Sesin dili ve cinsiyeti gibi kısa bilgi: "en-US, Female".</summary>
     public string SesBilgisi(string sesAdi)
     {
         var ses = _sentezleyici.GetInstalledVoices().FirstOrDefault(s => s.VoiceInfo.Name == sesAdi);
-        return ses is null ? "" : $"{ses.VoiceInfo.Culture.Name}, {ses.VoiceInfo.Gender}";
+        return ses is null ? "" : $"{ses.VoiceInfo.Culture?.Name}, {ses.VoiceInfo.Gender}";
     }
 
     public void SesSec(string sesAdi) => _sentezleyici.SelectVoice(sesAdi);
