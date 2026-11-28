@@ -200,6 +200,57 @@ public partial class AnaForm : Form
         lblBilgi.Text = "";
     }
 
+    // ---------- Dosya işlemleri ----------
+
+    private void btnMetniAc_Click(object? sender, EventArgs e)
+    {
+        using var diyalog = new OpenFileDialog { Filter = MetinDosyaServisi.Filtre, Title = "Okunacak metni aç" };
+        if (diyalog.ShowDialog(this) != DialogResult.OK) return;
+
+        try
+        {
+            _okuyucu.Durdur();
+            txtOkunacak.Text = MetinDosyaServisi.MetniOku(diyalog.FileName);
+            lblBilgi.Text = "Açıldı: " + Path.GetFileName(diyalog.FileName);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show("Dosya okunamadı: " + ex.Message, "Dosya hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private void btnMetniKaydet_Click(object? sender, EventArgs e) =>
+        DosyayaKaydet("metin.txt", yol => MetinDosyaServisi.MetniKaydet(yol, txtOkunacak.Text),
+            bos: txtOkunacak.TextLength == 0);
+
+    private void btnSonuclariKaydet_Click(object? sender, EventArgs e) =>
+        DosyayaKaydet($"tanima-{DateTime.Now:yyyyMMdd-HHmm}.txt",
+            yol => MetinDosyaServisi.SonuclariKaydet(yol, lstSonuclar.Items.Cast<TanimaSonucu>()),
+            bos: lstSonuclar.Items.Count == 0);
+
+    /// <summary>Kaydetme diyaloğunu açar, seçilen yola <paramref name="yaz"/> ile yazar, hataları yakalar.</summary>
+    private void DosyayaKaydet(string varsayilanAd, Action<string> yaz, bool bos)
+    {
+        if (bos)
+        {
+            MessageBox.Show("Kaydedilecek bir şey yok.", "Boş", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            return;
+        }
+
+        using var diyalog = new SaveFileDialog { Filter = MetinDosyaServisi.Filtre, FileName = varsayilanAd };
+        if (diyalog.ShowDialog(this) != DialogResult.OK) return;
+
+        try
+        {
+            yaz(diyalog.FileName);
+            lblBilgi.Text = "Kaydedildi: " + Path.GetFileName(diyalog.FileName);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            MessageBox.Show("Dosya kaydedilemedi: " + ex.Message, "Dosya hatası", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
     // ---------- Yardımcılar ----------
 
     /// <summary>

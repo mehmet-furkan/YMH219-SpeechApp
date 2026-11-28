@@ -41,6 +41,9 @@ partial class AnaForm
         lstSonuclar = new ListBox();
         btnOkumayaAktar = new Button();
         btnSonuclariTemizle = new Button();
+        btnSonuclariKaydet = new Button();
+        btnMetniAc = new Button();
+        btnMetniKaydet = new Button();
         durumCubugu = new StatusStrip();
         lblOkumaDurumu = new ToolStripStatusLabel();
         lblDinlemeDurumu = new ToolStripStatusLabel();
@@ -82,6 +85,8 @@ partial class AnaForm
         grpOku.Controls.Add(lblHizBaslik);
         grpOku.Controls.Add(trkHiz);
         grpOku.Controls.Add(lblHiz);
+        grpOku.Controls.Add(btnMetniAc);
+        grpOku.Controls.Add(btnMetniKaydet);
         grpOku.Dock = DockStyle.Fill;
         grpOku.Font = new Font("Segoe UI", 9F);
         grpOku.Location = new Point(9, 9);
@@ -206,6 +211,26 @@ partial class AnaForm
         lblHiz.Name = "lblHiz";
         lblHiz.Text = "0 (normal)";
         //
+        // btnMetniAc
+        //
+        btnMetniAc.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnMetniAc.Location = new Point(12, 518);
+        btnMetniAc.Name = "btnMetniAc";
+        btnMetniAc.Size = new Size(140, 30);
+        btnMetniAc.TabIndex = 7;
+        btnMetniAc.Text = "Dosyadan aç…";
+        btnMetniAc.Click += btnMetniAc_Click;
+        //
+        // btnMetniKaydet
+        //
+        btnMetniKaydet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnMetniKaydet.Location = new Point(158, 518);
+        btnMetniKaydet.Name = "btnMetniKaydet";
+        btnMetniKaydet.Size = new Size(140, 30);
+        btnMetniKaydet.TabIndex = 8;
+        btnMetniKaydet.Text = ".txt olarak kaydet…";
+        btnMetniKaydet.Click += btnMetniKaydet_Click;
+        //
         // grpDinle
         //
         grpDinle.Controls.Add(btnDinle);
@@ -217,6 +242,7 @@ partial class AnaForm
         grpDinle.Controls.Add(lstSonuclar);
         grpDinle.Controls.Add(btnOkumayaAktar);
         grpDinle.Controls.Add(btnSonuclariTemizle);
+        grpDinle.Controls.Add(btnSonuclariKaydet);
         grpDinle.Dock = DockStyle.Fill;
         grpDinle.Font = new Font("Segoe UI", 9F);
         grpDinle.Location = new Point(500, 9);
@@ -307,6 +333,16 @@ partial class AnaForm
         btnSonuclariTemizle.Text = "Temizle";
         btnSonuclariTemizle.Click += btnSonuclariTemizle_Click;
         //
+        // btnSonuclariKaydet
+        //
+        btnSonuclariKaydet.Anchor = AnchorStyles.Bottom | AnchorStyles.Left;
+        btnSonuclariKaydet.Location = new Point(319, 390);
+        btnSonuclariKaydet.Name = "btnSonuclariKaydet";
+        btnSonuclariKaydet.Size = new Size(140, 34);
+        btnSonuclariKaydet.TabIndex = 6;
+        btnSonuclariKaydet.Text = ".txt olarak kaydet…";
+        btnSonuclariKaydet.Click += btnSonuclariKaydet_Click;
+        //
         // durumCubugu
         //
         durumCubugu.Items.AddRange(new ToolStripItem[] { lblOkumaDurumu, lblDinlemeDurumu, lblBilgi });
@@ -388,6 +424,9 @@ partial class AnaForm
     private ListBox lstSonuclar;
     private Button btnOkumayaAktar;
     private Button btnSonuclariTemizle;
+    private Button btnSonuclariKaydet;
+    private Button btnMetniAc;
+    private Button btnMetniKaydet;
     private StatusStrip durumCubugu;
     private ToolStripStatusLabel lblOkumaDurumu;
     private ToolStripStatusLabel lblDinlemeDurumu;
